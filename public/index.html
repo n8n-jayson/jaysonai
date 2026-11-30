@@ -54,6 +54,12 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <style>
+  .hero__audit { position: relative; display: grid; justify-items: start; gap: 2px; max-width: 40ch;
+    margin-top: var(--s-4); padding-inline-start: var(--s-4); border-inline-start: 2px solid var(--accent); }
+  .hero__audit h2 { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.35; letter-spacing: normal; }
+  .hero__audit p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+  .hero__audit a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink);
+    font-size: .9375rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
   /* hero: three facts docked at the foot of the text column, on the picture's bottom line; desktop only */
   .hero__dock { display: none; }
   @media (min-width: 1280px) and (min-height: 800px) { .hero--split .hero__text { align-self: stretch; display: flex; flex-direction: column; } .hero__dock { display: block; } }
@@ -174,6 +180,11 @@
         <h1 id="hero-h">GoHighLevel builds and ops for agencies</h1>
         <p class="hero__lead">I build client accounts from your snapshot, check every workflow before launch and keep the team's work moving.</p>
         <div class="btn-row"><a class="btn btn--primary" href="https://calendly.com/jtolentino29/book-your-free-30-min-discovery-call" target="_blank" rel="noopener">Book a call<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#work">See the work</a></div>
+        <aside class="hero__audit" id="audit-offer" aria-labelledby="audit-offer-heading">
+          <h2 id="audit-offer-heading">Free Lead Response Leak Check</h2>
+          <p>Find where new inquiries stall and get one fix to try first.</p>
+          <a href="https://ig.me/m/jaysonautomation" target="_blank" rel="noopener">DM AUDIT on Instagram</a>
+        </aside>
         <div class="hero__dock"><dl class="hero__facts hero__facts--col">
           <div><dt>Live workflows in one account I work in</dt><dd>71</dd></div>
           <div><dt>Enrolments in that account</dt><dd>3.7K</dd></div>
