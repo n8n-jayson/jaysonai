@@ -56,13 +56,15 @@
 <style>
   .hero__audit { position: relative; display: grid; justify-items: start; gap: 2px; max-width: 40ch;
     margin-top: var(--s-4); padding-inline-start: var(--s-4); border-inline-start: 2px solid var(--accent); }
-  .hero__audit h2 { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.35; letter-spacing: normal; }
+  .hero__audit .hero__audit-title { margin: 0; color: var(--ink); font-size: 1rem; font-weight: 700; line-height: 1.35; letter-spacing: normal; }
   .hero__audit p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
   .hero__audit a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink);
     font-size: .9375rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
   /* hero: three facts docked at the foot of the text column, on the picture's bottom line; desktop only */
   .hero__dock { display: none; }
   @media (min-width: 1280px) and (min-height: 800px) { .hero--split .hero__text { align-self: stretch; display: flex; flex-direction: column; } .hero__dock { display: block; } }
+  /* hero: on a phone the offer keeps its title and link, so the hero ends inside the first screen */
+  @media (max-width: 639px) { .hero__audit p:not(.hero__audit-title) { display: none; } }
   /* hero: the dialog lies over the queued rows only where the panel is tall enough to keep the rows being checked in view */
   .hero .stage > .at-over { display: none; }
   @media (min-width: 1280px) and (min-height: 860px) { .hero .stage > .at-over { display: block; } }
@@ -78,7 +80,7 @@
   @media (max-width: 639px) { #work .panel { --p-h: 334px; } #systems .panel { --p-h: 300px; } #tools .panel { --p-h: 400px; }
     #faq .faq__item:nth-child(n+5) { display: none; } .tk__row:nth-child(n+5) { display: none; }
     #about .rows { display: none; } #about .grid.fill { flex: none; } #about .frame { aspect-ratio: auto; height: 362px; min-height: 0; flex: none; }
-    #faq p.muted { display: none; } .closing .footer__lede { display: none; } }
+    #faq .faq__intro { display: none; } .closing .footer__lede { display: none; } }
   /* app-frame (sections-library.md) */
   .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
   .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
@@ -129,6 +131,55 @@
   .dl__list > li + li { border-top: 1px solid var(--u-line); }
   .dl__ic { flex: none; width: 18px; height: 18px; }
   .dl__ic--g { background: currentColor; color: var(--u-muted); -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+
+  /* #hiring: the three panels share one height, so the section never resizes on a tab */
+  .hire__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hire__stats dt { color: var(--muted); font-size: var(--t-small); line-height: 1.45; max-width: 30ch; }
+  .hire__tabs { margin-top: var(--s-6); }
+  .hire__panels { display: grid; margin-top: var(--s-5); }
+  .hire__panels > [role="tabpanel"] { grid-area: 1 / 1; }
+  .hire__panels > [role="tabpanel"][hidden] { display: grid; visibility: hidden; }
+  .hire__proof { gap: var(--s-4); }
+  .hire__rows { display: grid; gap: var(--s-4); margin: 0; }
+  .hire__rows > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--s-4); padding-bottom: var(--s-4); border-bottom: 1px solid var(--line); }
+  .hire__rows dt { color: var(--muted); font-size: var(--t-small); line-height: 1.6; }
+  .hire__rows dd { margin: 0; }
+  @media (max-width: 639px) { .hire__stats { gap: var(--s-4) var(--s-5); } .hire__panel .checks { display: none; } .hire__tabs { margin-top: var(--s-5); } .hire__rows > div { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); } }
+  /* #tools: the tool wall */
+  .tw { margin-top: var(--s-7); display: grid; gap: var(--s-5); }
+  .tw__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-3); }
+  .tw__tile { width: 100%; min-height: 112px; display: grid; justify-items: center; align-content: center; gap: var(--s-3);
+    padding: var(--s-4) var(--s-2); border-radius: var(--r-md, 12px); border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    font: 500 var(--t-small)/1.3 var(--font-text); cursor: pointer; transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+  .tw__tile:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .tw__tile:active { transform: translateY(0); }
+  .tw__tile[aria-pressed="true"] { border-color: var(--accent); }
+  .tw__tile .ic { --ic-s: 32px; }
+  .tw__tile .ic-wide { height: 20px; margin-block: 6px; }
+  .tw__type { display: grid; place-items: center; height: 32px; padding: 0 var(--s-2); border-radius: 8px; background: var(--ink); color: var(--bg); font: 700 13px/1 var(--font-text); letter-spacing: .02em; }
+  .tw__desc { margin: 0; min-height: 3em; max-width: 72ch; color: var(--muted); }
+  .tw__desc b { color: var(--ink); font-weight: 600; margin-right: var(--s-2); }
+  @media (max-width: 1023px) { .tw__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .tw__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); } .tw__tile { min-height: 80px; gap: var(--s-2); padding-inline: 2px; font-size: 11px; } .tw__tile .ic { --ic-s: 26px; } .tw__type { height: 26px; font-size: 11px; } .tw__tile .ic-wide { height: 16px; margin-block: 5px; } .tw__name { overflow-wrap: anywhere; } .tw__desc { min-height: 4.5em; } }
+  /* #faq holds the job post check: the section grows when the results open, so they never run into #about */
+  main > section#faq { height: auto; min-height: 100vh; min-height: 100svh; }
+  /* #fit: the job post check */
+  .fit { margin-top: var(--s-6); }
+  .fit .field textarea { min-height: 160px; font-size: 16px; }
+  .fit__out { display: grid; gap: var(--s-5); }
+  .fit__out[hidden] { display: none; }
+  .fit__group[hidden] { display: none; }
+  .fit__group h4 { margin: 0 0 var(--s-2); color: var(--muted); }
+  .fit__group ul { list-style: none; margin: 0; padding: 0; }
+  .fit__group li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--s-3); padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+  .fit__group li::before { content: ""; width: 10px; height: 10px; margin-top: 7px; border-radius: 50%; background: var(--muted); }
+  .fit__group[data-fit-group="match"] li::before { background: var(--accent); }
+  .fit__group[data-fit-group="talk"] li::before { background: transparent; border: 2px solid var(--accent); }
+  .fit__group li b { font-weight: 600; }
+  .fit__group li span { display: block; color: var(--muted); font-size: var(--t-small); line-height: 1.5; }
+  .fit__group li a { color: var(--ink); }
+  /* nav: the section in view */
+  .nav__link[aria-current="true"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 </style>
 </head>
 <body>
@@ -162,6 +213,7 @@
       </div>
       <div class="nav__item"><a class="nav__link" href="#app">Operations</a></div>
       <div class="nav__item"><a class="nav__link" href="#tools">Tools</a></div>
+      <div class="nav__item"><a class="nav__link" href="#fit">Fit check</a></div>
       <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
       <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
     </nav>
@@ -181,7 +233,7 @@
         <p class="hero__lead">I build client accounts from your snapshot, check every workflow before launch and keep the team's work moving.</p>
         <div class="btn-row"><a class="btn btn--primary" href="https://calendly.com/jtolentino29/book-your-free-30-min-discovery-call" target="_blank" rel="noopener">Book a call<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#work">See the work</a></div>
         <aside class="hero__audit" id="audit-offer" aria-labelledby="audit-offer-heading">
-          <h2 id="audit-offer-heading">Free Lead Response Leak Check</h2>
+          <p class="hero__audit-title" id="audit-offer-heading">Free Lead Response Leak Check</p>
           <p>Find where new inquiries stall and get one fix to try first.</p>
           <a href="https://ig.me/m/jaysonautomation" target="_blank" rel="noopener">DM AUDIT on Instagram</a>
         </aside>
@@ -261,6 +313,90 @@
         </div></div>
       </div>
     </div></div>
+  </section>
+
+  <section class="section" id="hiring" aria-labelledby="hiring-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 class="span-5" id="hiring-h">Three jobs agencies hire me for. <span class="muted">Pick one to see the work behind it.</span></h2>
+        <dl class="stats hire__stats span-6 start-7">
+          <div><dt>Workflows in a law firm's seminar funnel, four of them added by me two weeks out</dt><dd class="t-stat">7</dd></div>
+          <div><dt>Imported workflows checked one by one before a new account goes live</dt><dd class="t-stat">130</dd></div>
+          <div><dt>Tasks for a nine-person team, tracked on one board I set up in three weeks</dt><dd class="t-stat">93</dd></div>
+          <div><dt>Of about 765 n8n runs in one November week, the share that failed</dt><dd class="t-stat">0.5%</dd></div>
+        </dl>
+      </div>
+      <div class="tabs hire__tabs" role="tablist" aria-label="Jobs agencies hire me for">
+        <button class="tab" type="button" role="tab" id="hire-tab-1" aria-selected="true" aria-controls="hire-1">Build client accounts</button>
+        <button class="tab" type="button" role="tab" id="hire-tab-2" aria-selected="false" aria-controls="hire-2" tabindex="-1">Run agency operations</button>
+        <button class="tab" type="button" role="tab" id="hire-tab-3" aria-selected="false" aria-controls="hire-3" tabindex="-1">Automate repeat work</button>
+      </div>
+      <div class="hire__panels">
+        <div class="grid grid--top hire__panel" role="tabpanel" id="hire-1" aria-labelledby="hire-tab-1">
+          <div class="span-5 stack-4">
+            <h3 class="t-card">GoHighLevel accounts, checked before launch</h3>
+            <p>I set up client accounts from your snapshot: pipelines, calendars, forms, reminders and the workflows between them. Each imported workflow stays a draft until its links, calendars and alerts point at the new client.</p>
+            <ul class="checks">
+              <li>Snapshot imports and pre-launch audits</li>
+              <li>Pipelines with stage gates</li>
+              <li>Fixed-date reminders and follow-ups</li>
+              <li>A2P registration and WhatsApp Conversation AI</li>
+            </ul>
+          </div>
+          <article class="card hire__proof span-6 start-7">
+            <p class="t-label muted">Law firm seminar, October to November 2026</p>
+            <dl class="hire__rows">
+              <div><dt>The job</dt><dd>Take over a live seminar funnel about two weeks before the event.</dd></div>
+              <div><dt>What I built</dt><dd>Reworked the main workflow and added four: reminders on fixed dates, a waitlist, cancellations that free the seat, and a text consent check.</dd></div>
+              <div><dt>The record</dt><dd>No failed steps in the main workflow from 23 October to 21 November. Nine cancellations freed their seats.</dd></div>
+            </dl>
+            <p><a class="link" href="seminar.html">Read the seminar build</a></p>
+          </article>
+        </div>
+        <div class="grid grid--top hire__panel" role="tabpanel" id="hire-2" aria-labelledby="hire-tab-2" hidden>
+          <div class="span-5 stack-4">
+            <h3 class="t-card">Operations for a small agency team</h3>
+            <p>I keep tasks, approvals and clients on one board, write the SOPs and follow up on whatever is stuck, so the owner is not the one chasing every task.</p>
+            <ul class="checks">
+              <li>One board for tasks, approvals and clients</li>
+              <li>SOPs for onboarding and pre-launch checks</li>
+              <li>A daily sweep of overdue and waiting work</li>
+              <li>An AI agent that keeps the board current</li>
+            </ul>
+          </div>
+          <article class="card hire__proof span-6 start-7">
+            <p class="t-label muted">Video marketing agency, November 2026</p>
+            <dl class="hire__rows">
+              <div><dt>The job</dt><dd>Operations manager for a nine-person team, starting in early November.</dd></div>
+              <div><dt>What I built</dt><dd>A team dashboard in Lovable, three SOPs, and a scheduled Claude agent that reads Slack and moves the cards that changed.</dd></div>
+              <div><dt>The record</dt><dd>In daily use since 16 November. On 21 November it tracked 93 tasks and 16 client records.</dd></div>
+            </dl>
+            <p><a class="link" href="ops-dashboard.html">Read the first three weeks</a></p>
+          </article>
+        </div>
+        <div class="grid grid--top hire__panel" role="tabpanel" id="hire-3" aria-labelledby="hire-tab-3" hidden>
+          <div class="span-5 stack-4">
+            <h3 class="t-card">n8n and AI where a step keeps repeating</h3>
+            <p>When the same manual step comes up every day, I build it in n8n or inside GoHighLevel, with an AI model only where it saves a person's judgement call. In my own systems nothing goes out to a person without me sending it.</p>
+            <ul class="checks">
+              <li>n8n workflows around one Airtable base</li>
+              <li>AI scoring and first drafts</li>
+              <li>Slack and Gmail alerts</li>
+              <li>Webhooks between GoHighLevel and other tools</li>
+            </ul>
+          </div>
+          <article class="card hire__proof span-6 start-7">
+            <p class="t-label muted">My own job search system, November 2026</p>
+            <dl class="hire__rows">
+              <div><dt>The job</dt><dd>Find, score and follow up on job leads without doing it by hand.</dd></div>
+              <div><dt>What I built</dt><dd>Six n8n workflows around one Airtable base. An AI model scores each role and drafts a proposal, and Gmail replies are matched to their leads.</dd></div>
+              <div><dt>The record</dt><dd>The search runs every 15 minutes. From 14 to 21 November, 4 of about 765 production runs failed.</dd></div>
+            </dl>
+            <p><a class="link" href="job-search-system.html">Read the job search build</a></p>
+          </article>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="app" aria-labelledby="app-h">
@@ -508,32 +644,52 @@
     <div class="wrap">
       <div class="grid grid--top">
         <h2 class="span-5" id="tools-h">GoHighLevel and the tools around it</h2>
-        <p class="span-6 start-7 muted">Most of the work happens in your GoHighLevel agency account. Around it I connect what your team already has, and add n8n or Claude only where a manual step keeps repeating.</p>
+        <p class="span-6 start-7 muted">Most of the work happens in your GoHighLevel agency account. Around it I connect what your team already has, and add n8n or Claude only where a manual step keeps repeating. Point at a tool, or tap it, to see what I use it for.</p>
       </div>
-      <div class="panel phone-only" style="margin-top: var(--s-7)" role="img" aria-label="A GoHighLevel client account connected to n8n, Airtable, Slack, Claude, Google Drive and Lovable."><div class="stage"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:24px;--ay-sm:24px">
-        <div class="ui ui-panel dl">
-          <div class="ui-head"><span class="dl__ic dl__ic--g" style="--i: url(assets/icons/ui-layers.svg)" aria-hidden="true"></span><div class="ui-title">Client account</div><span class="ui-spacer"></span><span class="ui-meta">6 tools</span></div>
-          <ul class="dl__list">
-          <li><img class="dl__ic" src="assets/icons/n8n.svg" alt="" width="18" height="18"><span>n8n</span></li>
-          <li><img class="dl__ic" src="assets/icons/airtable.svg" alt="" width="18" height="18"><span>Airtable</span></li>
-          <li><img class="dl__ic" src="assets/icons/slack.svg" alt="" width="18" height="18"><span>Slack</span></li>
-          <li><img class="dl__ic" src="assets/icons/claude.svg" alt="" width="18" height="18"><span>Claude</span></li>
-          <li><img class="dl__ic" src="assets/icons/google-drive.svg" alt="" width="18" height="18"><span>Google Drive</span></li>
-          <li><img class="dl__ic" src="assets/icons/lovable.svg" alt="" width="18" height="18"><span>Lovable</span></li>
-          </ul>
-        </div>
-      </div></div></div>
-      <div class="panel wide-only" style="margin-top: var(--s-7)"><div class="dg" data-diagram data-dg-still><script type="application/json">{"layout": "hub", "alt": "A GoHighLevel client account connected to n8n, Airtable, Slack, Claude, Google Drive and Lovable.", "center": {"label": "Client account", "icon": "ui:layers"}, "spokes": [{"label": "n8n", "icon": "n8n"}, {"label": "Airtable", "icon": "airtable"}, {"label": "Slack", "icon": "slack"}, {"label": "Claude", "icon": "claude"}, {"label": "Google Drive", "icon": "google-drive"}, {"label": "Lovable", "icon": "lovable"}]}</script></div></div>
+      <div class="ui ui-tools tw" data-tw>
+        <ul class="tw__grid" aria-label="Tools I work in">
+          <li><button class="tw__tile" type="button" aria-pressed="true" data-tw-desc="Where most of the work happens: client accounts, pipelines, calendars, forms and the workflows between them."><span class="tw__type" aria-hidden="true">GHL</span><span class="tw__name">GoHighLevel</span></button></li>
+          <li><button class="tw__tile" type="button" aria-pressed="false" data-tw-desc="Workflows that run outside GoHighLevel, like the six behind my job search system."><img class="ic ic-32" src="assets/icons/n8n.svg" alt="" width="32" height="32" loading="lazy"><span class="tw__name">n8n</span></button></li>
+          <li><button class="tw__tile" type="button" aria-pressed="false" data-tw-desc="The scheduled agent that reads the team chat and moves the cards that changed on the ops board."><img class="ic ic-32" src="assets/icons/claude.svg" alt="" width="32" height="32" loading="lazy"><span class="tw__name">Claude</span></button></li>
+          <li><button class="tw__tile" type="button" aria-pressed="false" data-tw-desc="The one base my n8n workflows read and write, so nothing is copied by hand."><img class="ic ic-32" src="assets/icons/airtable.svg" alt="" width="32" height="32" loading="lazy"><span class="tw__name">Airtable</span></button></li>
+          <li><button class="tw__tile" type="button" aria-pressed="false" data-tw-desc="Where the ops agent reads what the team said, and where the best job matches are posted."><img class="ic ic-32" src="assets/icons/slack.svg" alt="" width="32" height="32" loading="lazy"><span class="tw__name">Slack</span></button></li>
+          <li><button class="tw__tile" type="button" aria-pressed="false" data-tw-desc="Client folders, linked from each client record on the ops board."><img class="ic ic-32" src="assets/icons/google-drive.svg" alt="" width="32" height="32" loading="lazy"><span class="tw__name">Google Drive</span></button></li>
+          <li><button class="tw__tile" type="button" aria-pressed="false" data-tw-desc="Replies are matched to their leads, and follow-ups are drafted for me to send."><img class="ic ic-32" src="assets/icons/gmail.svg" alt="" width="32" height="32" loading="lazy"><span class="tw__name">Gmail</span></button></li>
+          <li><button class="tw__tile" type="button" aria-pressed="false" data-tw-desc="I built the team operations dashboard in it. In daily use since 16 November."><img class="ic ic-32" src="assets/icons/lovable.svg" alt="" width="32" height="32" loading="lazy"><span class="tw__name">Lovable</span></button></li>
+          <li><button class="tw__tile" type="button" aria-pressed="false" data-tw-desc="Conversation AI bots in GoHighLevel that answer and qualify new leads."><img class="ic ic-32" src="assets/icons/whatsapp.svg" alt="" width="32" height="32" loading="lazy"><span class="tw__name">WhatsApp</span></button></li>
+          <li><button class="tw__tile" type="button" aria-pressed="false" data-tw-desc="Discovery calls are booked here, including the one at the end of this page."><img class="ic ic-32" src="assets/icons/calendly.svg" alt="" width="32" height="32" loading="lazy"><span class="tw__name">Calendly</span></button></li>
+          <li><button class="tw__tile" type="button" aria-pressed="false" data-tw-desc="Ticket queues from five years in enterprise IT support, where I learned to document and test."><img class="ic ic-32" src="assets/icons/jira.svg" alt="" width="32" height="32" loading="lazy"><span class="tw__name">Jira</span></button></li>
+          <li><button class="tw__tile" type="button" aria-pressed="false" data-tw-desc="The AI model that scores each role and drafts a first proposal in my job search system."><img class="ic ic-32 ic-wide" src="assets/icons/groq.svg" alt="" width="32" height="32" loading="lazy"><span class="tw__name">Groq</span></button></li>
+        </ul>
+        <p class="tw__desc" aria-live="polite"><b data-tw-name>GoHighLevel</b> <span data-tw-text>Where most of the work happens: client accounts, pipelines, calendars, forms and the workflows between them.</span></p>
+      </div>
     </div>
   </section>
+
 
   <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-4">
           <h2 id="faq-h">Questions</h2>
-          <p class="muted">The ones agency owners ask first.</p>
+          <p class="muted faq__intro">The ones agency owners ask first, and a check for your job post.</p>
           <p><a class="link" href="mailto:jayson.tolentino1017@gmail.com">Email Jayson</a></p>
+          <div class="fit stack-4" id="fit" data-fit>
+            <h3 class="t-card">Check a job post against my work</h3>
+            <p class="muted">Paste the post or your brief to see where my work matches, what is worth a call and what is outside it. It runs in your browser; nothing is sent or saved.</p>
+            <div class="field">
+              <label for="fit-text">Job post or project brief</label>
+              <textarea id="fit-text" rows="6" spellcheck="false" aria-describedby="fit-error"></textarea>
+              <p class="field__error" id="fit-error" hidden>Paste the job post first, at least a few lines of it.</p>
+            </div>
+            <div class="btn-row"><button class="btn btn--secondary" type="button" data-fit-run>Check the match</button></div>
+            <p class="form__status" role="status" data-fit-status></p>
+            <div class="fit__out" data-fit-out hidden>
+              <div class="fit__group" data-fit-group="match"><h4 class="t-label">Where my work matches</h4><ul></ul></div>
+              <div class="fit__group" data-fit-group="talk"><h4 class="t-label">Worth a call</h4><ul></ul></div>
+              <div class="fit__group" data-fit-group="out"><h4 class="t-label">Outside my work</h4><ul></ul></div>
+            </div>
+          </div>
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>Do you work in our GoHighLevel account?</h3><p>Yes. I work inside your GoHighLevel agency account and your tools, at the access level you set.</p></div>
@@ -600,5 +756,6 @@
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
 <script src="phone.js" defer></script>
+<script src="jt-page.js" defer></script>
 </body>
 </html>
