@@ -166,7 +166,7 @@
                         id="sample-scenario"
                         data-scenario
                       >
-                        <option value="0">Missed call · On shift</option>
+                        <option value="0">Missed call · After hours</option>
                         <option value="1">Website request · After hours</option>
                       </select></label
                     ><button class="agency-run" type="button" data-run>
@@ -175,14 +175,14 @@
                   </div>
                   <p class="agency-window-label">Lead response flow</p>
                   <h2 class="agency-window-title" data-context>
-                    Sample missed call · Front desk on shift
+                    Sample missed call · 19:42, after hours
                   </h2>
                   <ol class="agency-workflow">
                     <li data-workflow-step data-state="done">
                       <span class="agency-dot" aria-hidden="true"></span>
                       <div>
                         <strong>Request</strong
-                        ><small>Missed call logged</small>
+                        ><small>Missed call logged at 19:42</small>
                       </div>
                       <span class="agency-status">Done</span>
                     </li>
@@ -190,32 +190,33 @@
                       <span class="agency-dot" aria-hidden="true"></span>
                       <div>
                         <strong>Callback owner</strong
-                        ><small>On-shift front desk</small>
+                        ><small>Mia · next-shift front desk (sample)</small>
                       </div>
                       <span class="agency-status">Done</span>
                     </li>
-                    <li data-workflow-step data-state="done">
+                    <li data-workflow-step data-state="pending">
                       <span class="agency-dot" aria-hidden="true"></span>
                       <div>
                         <strong>Next action</strong
-                        ><small>Return call and log outcome</small>
+                        ><small>Callback due next day, 09:15</small>
                       </div>
-                      <span class="agency-status">Done</span>
+                      <span class="agency-status">Pending</span>
                     </li>
                   </ol>
                   <div
                     class="agency-outcome"
                     data-outcome
-                    data-ready="true"
+                    data-ready="false"
                     role="status"
                     aria-live="polite"
                   >
                     <span class="agency-dot" aria-hidden="true"></span>
                     <div>
-                      <strong>Callback task ready</strong>
+                      <strong>Callback pending · Due 09:15</strong>
                       <p>
-                        The front desk owns the callback and confirms the visit
-                        if the caller is reached.
+                        Mia (fictional) owns this callback. No call outcome or
+                        appointment has been confirmed. The task stays pending
+                        until the front desk logs the outcome.
                       </p>
                     </div>
                   </div>

@@ -31,14 +31,15 @@ const sampleWorkflows = {
   ],
   dental: [
     {
-      context: "Sample missed call · Front desk on shift",
+      context: "Sample missed call · 19:42, after hours",
       details: [
-        "Missed call logged",
-        "On-shift front desk",
-        "Return call and log outcome",
+        "Missed call logged at 19:42",
+        "Mia · next-shift front desk (sample)",
+        "Callback due next day, 09:15",
       ],
-      outcome: "Callback task ready",
-      note: "The front desk owns the callback and confirms the visit if the caller is reached.",
+      outcome: "Callback pending · Due 09:15",
+      note: "Mia (fictional) owns this callback. No call outcome or appointment has been confirmed. The task stays pending until the front desk logs the outcome.",
+      pendingAction: true,
     },
     {
       context: "Sample website request · After hours",
@@ -48,7 +49,8 @@ const sampleWorkflows = {
         "Review request and confirm",
       ],
       outcome: "Queued for next shift",
-      note: "The next shift can see the pending request and take ownership.",
+      note: "The next shift can see the pending request. It stays pending until staff review it and log the outcome.",
+      pendingAction: true,
     },
   ],
 };
@@ -78,20 +80,28 @@ for (const demo of document.querySelectorAll("[data-agency-demo]")) {
   }
 
   function showStage(scene, finished, animate) {
+    const complete = finished === rows.length;
     rows.forEach((row, index) => {
       const state =
-        index < finished
+        scene.pendingAction && index === rows.length - 1 && finished >= index
+          ? "pending"
+          : index < finished
           ? "done"
           : animate && index === finished
             ? "working"
             : "waiting";
       row.dataset.state = state;
       row.querySelector(".agency-status").textContent =
-        state === "done" ? "Done" : state === "working" ? "Running" : "Ready";
+        state === "done"
+          ? "Done"
+          : state === "pending"
+            ? "Pending"
+            : state === "working"
+              ? "Running"
+              : "Ready";
     });
 
-    const complete = finished === rows.length;
-    outcome.dataset.ready = String(complete);
+    outcome.dataset.ready = String(complete && !scene.pendingAction);
     title.textContent = complete
       ? scene.outcome
       : animate
