@@ -24,6 +24,7 @@ begin
   select invite_code into code_third from public.mahal_invite(h,'co-third@example.invalid','viewer');
   fail:=false; begin perform public.mahal_invite(h,'co-stranger@example.invalid','owner'); exception when invalid_parameter_value then fail:=true; end; if not fail then raise exception 'Direct owner invite allowed'; end if;
   fail:=false; begin perform public.mahal_set_co_owner(h,c,'owner'); exception when invalid_parameter_value then fail:=true; end; if not fail then raise exception 'Nonmember promoted'; end if;
+  if exists(select 1 from public.mahal_audit where household_id=h and target_id=c and action='co_owner_promoted') then raise exception 'Nonexistent member created false promotion audit'; end if;
   perform set_config('request.jwt.claim.sub',c::text,true);
   perform public.mahal_accept_invite(code_partner);
   fail:=false; begin perform public.mahal_set_co_owner(h,c,'owner'); exception when insufficient_privilege then fail:=true; end; if not fail then raise exception 'Editor promoted self'; end if;
@@ -34,6 +35,8 @@ begin
   if (select count(*) from public.mahal_memberships where household_id=h and role='owner')<>2 then raise exception 'Promotion failed'; end if;
   if (select owner_id from public.mahal_households where id=h)<>p then raise exception 'Primary owner changed'; end if;
   if not exists(select 1 from public.mahal_audit where household_id=h and actor_id=p and target_id=c and action='co_owner_promoted') then raise exception 'Missing promotion audit'; end if;
+  perform public.mahal_set_co_owner(h,c,'owner');
+  if (select count(*) from public.mahal_audit where household_id=h and target_id=c and action='co_owner_promoted')<>1 then raise exception 'Idempotent promotion duplicated audit'; end if;
   fail:=false; begin perform public.mahal_set_co_owner(h,t,'owner'); exception when invalid_parameter_value then fail:=true; end; if not fail then raise exception 'Third owner allowed'; end if;
   fail:=false; begin perform public.mahal_set_co_owner(h,p,'editor'); exception when invalid_parameter_value then fail:=true; end; if not fail then raise exception 'Primary owner demoted'; end if;
   fail:=false; begin perform public.mahal_remove_co_owner(h,p); exception when invalid_parameter_value then fail:=true; end; if not fail then raise exception 'Primary owner removed'; end if;
