@@ -1,6 +1,6 @@
-const CACHE="mahal-finance-v3";
+const CACHE="mahal-finance-v4";
 const ROOT="/financetracker/";
-const ASSETS=[ROOT,ROOT+"index.html",ROOT+"style-v3.css",ROOT+"core-v3.js",ROOT+"app-v3.js",ROOT+"manifest.webmanifest",ROOT+"icon-192.png",ROOT+"icon-512.png"];
+const ASSETS=[ROOT,ROOT+"index.html",ROOT+"style-v4.css",ROOT+"core-v4.js",ROOT+"app-v4.js",ROOT+"manifest.webmanifest",ROOT+"icon-192.png",ROOT+"icon-512.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("mahal-finance-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
