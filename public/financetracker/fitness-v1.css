@@ -1,0 +1,38 @@
+/* Separate Mahal Fitness local screen, using the app’s established sage palette. */
+.fitness-app{max-width:740px;margin:auto;padding:0 18px calc(34px + env(safe-area-inset-bottom));min-height:100dvh}
+.fitness-app .top{padding-bottom:9px}.fitness-app .fit-back{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.fitness-app h1,.fitness-app h2,.fitness-app h3,.fitness-app p{margin:0;overflow-wrap:anywhere}
+.fitness-app h1{font-size:clamp(30px,7vw,39px);line-height:1.16;letter-spacing:-1.2px}
+.fitness-app h2{font-size:1.12rem;letter-spacing:-.03em}.fitness-app h3{font-size:.94rem;margin-top:10px}
+.fitness-header,.fitness-stack,.fitness-card{display:grid;gap:11px;min-width:0}
+#fitness-root{display:grid;gap:12px;min-width:0}
+.fitness-card{border:1px solid var(--line,#dce8dc);border-radius:18px;padding:15px;background:var(--surface,#fff);box-shadow:var(--shadow,0 4px 20px #153a2010)}
+.fitness-muted{color:var(--muted,#59756a);font-size:.85rem;line-height:1.5}
+.fitness-notice,.fitness-error{border-radius:12px;padding:10px;font-size:.9rem;overflow-wrap:anywhere}
+.fitness-notice{color:#183c31;background:var(--accent,#cde9c3)}.fitness-error{color:var(--danger,#a63c3c);border:1px solid var(--danger,#a63c3c);background:#fff4f2}
+.fitness-row{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;min-width:0}
+.fitness-row>*{flex:1 1 122px;min-width:0}.fitness-row>span,.fitness-row>strong,.fitness-row>p{align-self:center;overflow-wrap:anywhere}
+.fitness-app button{overflow-wrap:anywhere;line-height:1.25;min-height:45px}
+.fitness-nav{display:flex;flex-wrap:wrap;gap:5px;background:var(--surface,#fff);border:1px solid var(--line,#dce8dc);border-radius:16px;padding:5px}
+.fitness-tab{flex:1 1 82px;background:transparent;border-radius:12px;color:var(--green,#125b45);font-weight:700;font-size:.85rem;min-height:44px;padding:7px 9px}
+.fitness-tab[aria-current=page]{background:var(--green,#125b45);color:#fff}
+.fitness-field{display:grid;gap:5px;min-width:0;font-size:.87rem;font-weight:700}
+.fitness-field input,.fitness-field select,.fitness-field textarea{display:block;width:100%;min-width:0;padding:10px 11px;min-height:45px;background:var(--bg,#f4f7f2);color:var(--ink,#183c31);border:1px solid var(--line,#dce8dc);border-radius:11px;font-size:16px;font-weight:400}
+.fitness-field textarea{resize:vertical;line-height:1.45}.fitness-field input[type=file]{font-size:.83rem}
+.fitness-card form{display:grid;gap:9px;min-width:0}
+.fitness-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fitness-metric{min-width:0;border:1px solid var(--line,#dce8dc);border-radius:12px;padding:10px;background:var(--bg,#f4f7f2);display:grid;gap:3px}
+.fitness-metric span,.fitness-metric small{font-size:.77rem;color:var(--muted,#59756a)}
+.fitness-metric strong{font-size:1.03rem;overflow-wrap:anywhere;color:var(--green,#125b45)}
+.fitness-bar{height:6px;border-radius:99px;background:#dce8dc;overflow:hidden}.fitness-bar span{display:block;height:100%;background:#64a078}.fitness-bar.over span{background:#ea9c7d}
+.fitness-record{border-top:1px solid var(--line,#dce8dc);padding-top:10px;display:grid;gap:6px;min-width:0}
+.fitness-record strong{font-size:.94rem;overflow-wrap:anywhere}
+.fitness-check{display:flex;align-items:flex-start;gap:10px;border-top:1px solid var(--line,#dce8dc);padding-top:9px;cursor:pointer;min-height:35px;overflow-wrap:anywhere}
+.fitness-check input{flex:0 0 20px;width:20px;height:20px;accent-color:var(--green,#125b45)}
+.fitness-check:has(input:checked) span{text-decoration:line-through;opacity:.67}
+.fitness-big{font-size:2rem;letter-spacing:-.05em;color:var(--green,#125b45)}
+.fitness-chart{color:var(--green,#125b45)}.fitness-chart svg{display:block;width:100%;height:auto;max-height:180px}
+.fitness-app details>summary{cursor:pointer;padding:7px 0;color:var(--green,#125b45);font-weight:700}
+.fitness-app details>*:not(summary){margin-top:6px}
+@media(min-width:560px){.fitness-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.fitness-card{padding:19px}}
+@media(max-width:365px){.fitness-app{padding-left:10px;padding-right:10px}.fitness-card{padding:12px}.fitness-tab{flex-basis:77px}.fitness-row>*{flex-basis:115px}.fitness-metric{padding:7px}}
