@@ -1,0 +1,30 @@
+/* Mahal Shared Food panel — scoped to account only. */
+.mahal-food{min-width:0;gap:14px}
+.mahal-food-top,.mahal-food-tools{display:grid;gap:9px;min-width:0}
+.mahal-food h4{font-size:1rem;letter-spacing:-.02em;color:var(--ink,#183c31)}
+.mahal-food .mahal-food-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:end}
+.mahal-food .mahal-food-nav>button:nth-last-child(-n+2){grid-column:auto}
+.mahal-food .mahal-food-nav>button:last-child{grid-column:2/-1}
+.mahal-food .mahal-food-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;min-width:0}
+.mahal-food .mahal-food-row>*{min-width:0;flex:1 1 130px}
+.mahal-food .mahal-food-row>span{align-self:center;overflow-wrap:anywhere}
+.mahal-food .mahal-food-row>button{flex:1 1 140px}
+.mahal-food .mahal-food-subtle{color:var(--ink,#183c31);background:var(--surface,#fff);border:1px solid var(--line,#dce8dc)}
+.mahal-food .mahal-food-tools{padding:13px;border:1px solid var(--line,#dce8dc);border-radius:14px;background:var(--bg,#f4f7f2)}
+.mahal-food .mahal-food-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.mahal-food .mahal-food-day{min-width:0;border:1px solid var(--line,#dce8dc);border-radius:13px;padding:10px;background:var(--surface,#fff)}
+.mahal-food .mahal-food-day>summary{cursor:pointer;font-size:.9rem;font-weight:700;color:var(--ink,#183c31);padding:5px 0;overflow-wrap:anywhere}
+.mahal-food .mahal-food-day .mahal-food-row{padding:8px 0;border-bottom:1px solid var(--line,#dce8dc)}
+.mahal-food .mahal-food-day .mahal-food-row:last-child{border:0}
+.mahal-food .mahal-food-day .mahal-food-row>label:first-child{flex:2 1 125px}
+.mahal-food .mahal-food-day .mahal-food-row>label:last-child{flex:1 1 72px;max-width:100px}
+.mahal-food .mahal-food-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line,#dce8dc);cursor:pointer;min-width:0}
+.mahal-food .mahal-food-item:last-child{border-bottom:0}
+.mahal-food .mahal-food-item>input{width:19px;height:19px;flex:0 0 19px;accent-color:var(--green,#125b45);margin-top:4px}
+.mahal-food .mahal-food-item>span{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}
+.mahal-food .mahal-food-item strong{font-size:.91rem;line-height:1.4}
+.mahal-food .mahal-food-item:has(input:checked) strong{text-decoration:line-through;opacity:.72}
+.mahal-food .mahal-food-item .mahal-account-muted{font-size:.8rem}
+.mahal-food .mahal-food-conflict{display:grid;gap:9px;padding:11px;border:1px solid var(--danger,#a63c3c);border-radius:13px}
+.mahal-food .mahal-food-nav>label{min-width:0}
+@media(max-width:380px){.mahal-food .mahal-food-nav{grid-template-columns:1fr 1fr}.mahal-food .mahal-food-nav>label{grid-row:1;grid-column:1/-1}.mahal-food .mahal-food-nav>button:last-child{grid-column:auto}.mahal-food .mahal-food-day .mahal-food-row>label:first-child{flex-basis:100%}.mahal-food .mahal-food-day .mahal-food-row>label:last-child{max-width:none}}
