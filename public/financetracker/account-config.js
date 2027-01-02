@@ -1,3 +1,2 @@
-// Public configuration only. Leave absent until a dedicated project and RLS are verified.
-// NEVER put an admin, service-role or AI provider secret here.
-window.MAHAL_ACCOUNT_CONFIG=null;
+// Public configuration only. Row-level security is enforced on the database.
+window.MAHAL_ACCOUNT_CONFIG={url:"https://mmdmgzjdeilhjveaumid.supabase.co",publishableKey:"sb_publishable_xA5IPWtkU_Y0r2eat7EHhA_QqHyWRrq",redirectTo:"https://jtflowops.com/financetracker/account.html"};
